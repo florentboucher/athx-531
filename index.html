@@ -1355,7 +1355,7 @@ function jerkBlock(label, rows, rampPcts, opt){
 // --- Constructeurs de séances
 function mkS(w, sid, num, title, sub, color, blocks, extra){
   let n=0;
-  if(!(extra && extra.noCool) && !IS_R) blocks.push(COOL());
+  // (marche inclinée retirée le 1er déc. à la demande de Florent)
   blocks.forEach((b,bi)=>{
     if(b.type!=="warm" && b.type!=="cool"){ n++; if(!/^Bloc /.test(b.label)) b.label=`Bloc ${n} · ${b.label}`; }
     const bid = b.type==="warm" ? "warm" : b.type==="cool" ? "cool" : "b"+bi;
@@ -1724,23 +1724,20 @@ const CUSTOM = {
     return {sessions, conds:condsFor(w,p), title:"Prépa Paris · semaine 1/3 · 4 séances, la même structure chaque semaine",
       focus:"Fait mardi : squat 122,5 × 5, 140 × 5, 160 × 8 (e1RM ~203), puis 3 tours de jambes tendues 110 × 8, fentes 60 × 8/jambe, 6 tractions, 12 développés haltères à 22,5 (pas le temps pour le SkiErg). À partir de maintenant, 4 séances : squat + circuit, push press + circuit, soulevé + WOD ATHX (+ footing de 30' dans la journée), bench + haltéro en bonus, chacune après 15' de mobilité. Soulevé au plus tard jeudi : match dimanche à Nuiton."};
   },
-  // Semaine 5 (30 nov.-6 déc.) : semaine 4 = seulement le squat (semaine des 5, 160 × 8). On reprend chaque mouvement où il en est :
-  // squat en semaine des 3, soulevé / push press / bench en semaine des 5. Mardi squat, mercredi soulevé, jeudi push press, vendredi bench.
-  // Rugby mardi et mercredi soir → circuits légers ces jours-là ; le WOD ATHX et le footing passent au jeudi (sans rugby).
+  // Semaine 5 (30 nov.-6 déc.) : semaine 4 = seulement le squat (semaine des 5, 160 × 8). Chaque mouvement reprend où il en est :
+  // squat en semaine des 3 (fait mardi : 170 × 8), push press / soulevé / bench en semaine des 5. Mardi squat, mercredi push press,
+  // jeudi soulevé + WOD ATHX + footing (sans rugby), vendredi bench.
   5: (w, p)=>{
     const P0=Object.assign({}, p, {k:0}), P1k=Object.assign({}, p, {k:1});
-    const c2=circ2("P1",0); c2.label="Circuit · jambes, tirage, rameur · rugby ce soir";
-    c2.ex=c2.ex.map((e,i)=>i<2 ? [e[0], e[1].replace("2 en réserve","3 en réserve"), e[2]] : e);
-    c2.note="3 tours · enchaîne les 4, récup 1'30 en fin de tour · RPE 6-7 : le soulevé a déjà chargé le dos et les ischios, fentes et hip thrust à 3 reps de l'échec, rameur tranquille avant le rugby";
     const ski={type:"text", c:"cardio", label:"SkiErg · allure de l'épreuve Endurance", chip:"6'", html:bullets("6' en continu à l'allure visée de Paris, juste après le WOD<br>Damper 5-6, régulier : note ta moyenne au 500 m"), ph:"Distance, moyenne /500 m…"};
     const sessions=[
       mkS(w,"s1",1,"Séance 1 · Squat + circuit full body","Mardi · ~55 min · squat en semaine des 3 · rugby le soir","var(--force)",[mob("bas"), f531("squat",w,P1k), circ1("P1",1)],{day:"Mardi", planTag:"Squat + circuit"}),
-      mkS(w,"s2",2,"Séance 2 · Soulevé + circuit","Mercredi · ~55 min · soulevé en semaine des 5 · rugby le soir","var(--force)",[mob("bas"), f531("deadlift",w,P0), c2],{day:"Mercredi", planTag:"Soulevé + circuit"}),
-      mkS(w,"s3",3,"Séance 3 · Push press + WOD ATHX","Jeudi · ~1h05 · push press en semaine des 5 · sans rugby · footing 30' dans la journée","var(--wod)",[mob("haut"), f531("pushpress",w,P0), pMetcon("emom"), ski],{day:"Jeudi", planTag:"Push press + WOD"}),
+      mkS(w,"s2",2,"Séance 2 · Push press + circuit","Mercredi · ~55 min · push press en semaine des 5 · jambes, tirage, rameur · rugby le soir","var(--force)",[mob("haut"), f531("pushpress",w,P0), circ2("P1",0)],{day:"Mercredi", planTag:"Push press + circuit"}),
+      mkS(w,"s3",3,"Séance 3 · Soulevé + WOD ATHX","Jeudi · ~1h05 · soulevé en semaine des 5 · sans rugby · footing 30' dans la journée","var(--wod)",[mob("bas"), f531("deadlift",w,P0), pMetcon("emom"), ski],{day:"Jeudi", planTag:"Soulevé + WOD"}),
       mkS(w,"s4",4,"Séance 4 · Bench + haltéro (bonus)","Vendredi · ~1h10 · bench en semaine des 5, snatch, jerk, dips, cou, épaules, bras · pressé : saute le finisher","var(--force)",[mob("haut"), fBench(w,P0), ...bonus4(w,"P1",0)],{day:"Vendredi", planTag:"Bench + haltéro"}),
     ];
     return {sessions, conds:condsFor(w,p), title:"Semaine 5 · on reprend chaque mouvement où il en est",
-      focus:"La semaine dernière, seul le squat a été fait (semaine des 5 : 160 × 8). Cette semaine : squat en semaine des 3, soulevé, push press et bench en semaine des 5. Mardi squat (rugby le soir : circuit léger), mercredi soulevé (rugby le soir : circuit léger), jeudi push press + WOD ATHX + footing (jour sans rugby), vendredi bench + haltéro. Match dimanche contre Saint-Malo : le soulevé de mercredi est 4 jours avant, c'est bon."};
+      focus:"Mardi fait : squat 132,5 × 3, 150 × 3, 170 × 8 (e1RM ~215, au-dessus de ton TM), puis 3 tours de jambes tendues 110 × 8, tractions, développé haltères 22,5 × 12, SkiErg 250 m. Mercredi push press (semaine des 5) + circuit, jeudi soulevé (semaine des 5) + WOD ATHX + footing, vendredi bench (semaine des 5) + haltéro. Match dimanche contre Saint-Malo : soulevé jeudi, 3 jours avant, c'est bon."};
   },
 };
 
@@ -1949,11 +1946,11 @@ const MOB_HAUT = "2 tours, sans te presser :<br>Rotation thoracique (open book) 
 function mob(kind){ return {type:"warm", c:"prev", label:`Mobilité & prévention · ${kind==="bas"?"bas":"haut"} du corps`, chip:"15 min", bul:kind==="bas"?MOB_BAS:MOB_HAUT, ph:"Optionnel : zones raides, douleurs…", optional:true}; }
 function nRounds(c,k){ return (c==="P2"&&k===2)||c==="PT" ? 2 : c==="P2" ? 4 : 3; }
 function circ1(c,k){ const n=nRounds(c,k);
-  return {type:"list", label:"Circuit full body · rugby ce soir", c:"hyp", note:`${n} tours · enchaîne les 4, récup 1'30 en fin de tour · RPE 7 : le squat a chargé les quadriceps, ici chaîne postérieure, haut du corps et un peu de SkiErg, sans te vider avant le rugby`,
-    ex:mkEx([["Soulevé de terre jambes tendues",`${n}×8 · ~110 kg, 2 en réserve`],["Développé couché haltères",`${n}×10-12 · 2 × 25 kg, 2 en réserve`],["Tractions lestées",`${n}×6-8 · lest dès que tu passes 8`],["SkiErg",`${n} × 250 m · RPE 7`]])}; }
+  return {type:"list", label:"Circuit full body · rugby ce soir", c:"hyp", note:`${n} tours · enchaîne les 4, récup 1'30 en fin de tour · hypertrophie : 10-12 reps à une charge que tu tiens propre avec 2 reps en réserve · le squat a chargé les quadriceps, ici chaîne postérieure, haut du corps et un peu de SkiErg, sans te vider avant le rugby`,
+    ex:mkEx([["Soulevé de terre jambes tendues",`${n}×10-12 · ~90-100 kg, 2 en réserve`],["Développé couché haltères",`${n}×10-12 · 2 × 22,5 à 25 kg, 2 en réserve`],["Tractions lestées",`${n}×8-10 · poids du corps, lest dès que tu passes 10`],["SkiErg",`${n} × 250 m · RPE 7`]])}; }
 function circ2(c,k){ const n=nRounds(c,k), cl=(c==="P2"&&k===2)||c==="PT" ? 10 : c==="P1" ? 12 : 15;
-  return {type:"list", label:"Circuit · jambes, tirage, rameur", c:"hyp", note:`${n} tours · enchaîne les 4, récup 1'30 en fin de tour · le push press a travaillé les épaules : ici 2 exercices de jambes, un tirage et du rameur`,
-    ex:mkEx([["Fentes à la barre",`${n}×8/côté · ~60 kg, 2 en réserve`],["Hip thrust",`${n}×10 · 2 en réserve`],["Rowing barre",`${n}×8-10 · ~90 kg, 2 en réserve`],["Rameur",`${n} × ${cl} cal · RPE 7`]])}; }
+  return {type:"list", label:"Circuit · jambes, tirage, rameur", c:"hyp", note:`${n} tours · enchaîne les 4, récup 1'30 en fin de tour · hypertrophie : 10-12 reps, 2 en réserve · le push press a travaillé les épaules : ici 2 exercices de jambes, un tirage et du rameur`,
+    ex:mkEx([["Fentes à la barre",`${n}×10-12/côté · ~50 kg, 2 en réserve`],["Hip thrust",`${n}×10-12 · 2 en réserve`],["Rowing barre",`${n}×10-12 · ~80 kg, 2 en réserve`],["Rameur",`${n} × ${cl} cal · RPE 7`]])}; }
 function hyp4(c,k){ const n=Math.min(3, nRounds(c,k));
   return [
     {type:"list", label:"Hypertrophie · superset A", c:"hyp", note:"enchaîne les 2, récup 1'30", ex:mkEx([["Développé incliné haltères",`${n}×10-12 · 2 en réserve`],["Rowing haltères sur banc incliné",`${n}×10-12 · 2 en réserve`]])},
@@ -2227,6 +2224,12 @@ const COACH_LOG = {
   "w4-s1-b3-e0": {sets:[[22.5,12],[22.5,12],[22.5,12]], name:"Développé couché haltères", note:"Haltères de 22,5 kg."},
   "w4-s1-b3-e1": {sets:[[null,6],[null,6],[null,6]], name:"Tractions lestées", note:"Au poids du corps."},
   "w4-s1-b4":    {note:"Pas fait (plus le temps)."},
+  // Semaine 5 · mardi 1er déc. · squat semaine des 3 + circuit full body 3 tours
+  "w5-s1-b1":    {sets:[[132.5,3],[150,3],[170,8]], note:"170 × 8 sur le set + (3 prévues)."},
+  "w5-s1-b2-e0": {sets:[[110,8],[110,8],[110,8]], name:"Soulevé de terre jambes tendues"},
+  "w5-s1-b2-e1": {sets:[[22.5,12],[22.5,12],[22.5,12]], name:"Développé couché haltères", note:"Haltères de 22,5 kg."},
+  "w5-s1-b2-e2": {sets:[[10,4]], name:"Tractions lestées", note:"1er tour : 4 reps à +10 kg, puis 2 tours au poids du corps."},
+  "w5-s1-b2-e3": {note:"3 × 250 m."},
 };
 (function applyCoachLog(){
   if(IS_R) return;
