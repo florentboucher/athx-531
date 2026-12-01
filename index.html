@@ -1724,6 +1724,24 @@ const CUSTOM = {
     return {sessions, conds:condsFor(w,p), title:"Prépa Paris · semaine 1/3 · 4 séances, la même structure chaque semaine",
       focus:"Fait mardi : squat 122,5 × 5, 140 × 5, 160 × 8 (e1RM ~203), puis 3 tours de jambes tendues 110 × 8, fentes 60 × 8/jambe, 6 tractions, 12 développés haltères à 22,5 (pas le temps pour le SkiErg). À partir de maintenant, 4 séances : squat + circuit, push press + circuit, soulevé + WOD ATHX (+ footing de 30' dans la journée), bench + haltéro en bonus, chacune après 15' de mobilité. Soulevé au plus tard jeudi : match dimanche à Nuiton."};
   },
+  // Semaine 5 (30 nov.-6 déc.) : semaine 4 = seulement le squat (semaine des 5, 160 × 8). On reprend chaque mouvement où il en est :
+  // squat en semaine des 3, soulevé / push press / bench en semaine des 5. Mardi squat, mercredi soulevé, jeudi push press, vendredi bench.
+  // Rugby mardi et mercredi soir → circuits légers ces jours-là ; le WOD ATHX et le footing passent au jeudi (sans rugby).
+  5: (w, p)=>{
+    const P0=Object.assign({}, p, {k:0}), P1k=Object.assign({}, p, {k:1});
+    const c2=circ2("P1",0); c2.label="Circuit · jambes, tirage, rameur · rugby ce soir";
+    c2.ex=c2.ex.map((e,i)=>i<2 ? [e[0], e[1].replace("2 en réserve","3 en réserve"), e[2]] : e);
+    c2.note="3 tours · enchaîne les 4, récup 1'30 en fin de tour · RPE 6-7 : le soulevé a déjà chargé le dos et les ischios, fentes et hip thrust à 3 reps de l'échec, rameur tranquille avant le rugby";
+    const ski={type:"text", c:"cardio", label:"SkiErg · allure de l'épreuve Endurance", chip:"6'", html:bullets("6' en continu à l'allure visée de Paris, juste après le WOD<br>Damper 5-6, régulier : note ta moyenne au 500 m"), ph:"Distance, moyenne /500 m…"};
+    const sessions=[
+      mkS(w,"s1",1,"Séance 1 · Squat + circuit full body","Mardi · ~55 min · squat en semaine des 3 · rugby le soir","var(--force)",[mob("bas"), f531("squat",w,P1k), circ1("P1",1)],{day:"Mardi", planTag:"Squat + circuit"}),
+      mkS(w,"s2",2,"Séance 2 · Soulevé + circuit","Mercredi · ~55 min · soulevé en semaine des 5 · rugby le soir","var(--force)",[mob("bas"), f531("deadlift",w,P0), c2],{day:"Mercredi", planTag:"Soulevé + circuit"}),
+      mkS(w,"s3",3,"Séance 3 · Push press + WOD ATHX","Jeudi · ~1h05 · push press en semaine des 5 · sans rugby · footing 30' dans la journée","var(--wod)",[mob("haut"), f531("pushpress",w,P0), pMetcon("emom"), ski],{day:"Jeudi", planTag:"Push press + WOD"}),
+      mkS(w,"s4",4,"Séance 4 · Bench + haltéro (bonus)","Vendredi · ~1h10 · bench en semaine des 5, snatch, jerk, dips, cou, épaules, bras · pressé : saute le finisher","var(--force)",[mob("haut"), fBench(w,P0), ...bonus4(w,"P1",0)],{day:"Vendredi", planTag:"Bench + haltéro"}),
+    ];
+    return {sessions, conds:condsFor(w,p), title:"Semaine 5 · on reprend chaque mouvement où il en est",
+      focus:"La semaine dernière, seul le squat a été fait (semaine des 5 : 160 × 8). Cette semaine : squat en semaine des 3, soulevé, push press et bench en semaine des 5. Mardi squat (rugby le soir : circuit léger), mercredi soulevé (rugby le soir : circuit léger), jeudi push press + WOD ATHX + footing (jour sans rugby), vendredi bench + haltéro. Match dimanche contre Saint-Malo : le soulevé de mercredi est 4 jours avant, c'est bon."};
+  },
 };
 
 // ---------- PRÉPA ATHX PARIS · samedi 13 février 2027 · duo Florent + Romane, catégorie ATHX ----------
