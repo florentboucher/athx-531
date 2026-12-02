@@ -1732,9 +1732,9 @@ const CUSTOM = {
     const ski={type:"text", c:"cardio", label:"SkiErg · allure de l'épreuve Endurance", chip:"6'", html:bullets("6' en continu à l'allure visée de Paris, juste après le WOD<br>Damper 5-6, régulier : note ta moyenne au 500 m"), ph:"Distance, moyenne /500 m…"};
     const sessions=[
       mkS(w,"s1",1,"Séance 1 · Squat + circuit full body","Mardi · ~55 min · squat en semaine des 3 · rugby le soir","var(--force)",[mob("bas"), f531("squat",w,P1k), circ1("P1",1)],{day:"Mardi", planTag:"Squat + circuit"}),
-      mkS(w,"s2",2,"Séance 2 · Push press + circuit","Mercredi · ~55 min · push press en semaine des 5 · jambes, tirage, rameur · rugby le soir","var(--force)",[mob("haut"), f531("pushpress",w,P0), circ2("P1",0)],{day:"Mercredi", planTag:"Push press + circuit"}),
+      mkS(w,"s2",2,"Séance 2 · Push press + circuit","Mercredi · ~1h05 · push press en semaine des 5 · jambes, tirage, rameur · rugby le soir","var(--force)",[mob("haut"), f531("pushpress",w,P0), circ2("P1",0)],{day:"Mercredi", planTag:"Push press + circuit"}),
       mkS(w,"s3",3,"Séance 3 · Soulevé + WOD ATHX","Jeudi · ~1h05 · soulevé en semaine des 5 · sans rugby · footing 30' dans la journée","var(--wod)",[mob("bas"), f531("deadlift",w,P0), pMetcon("emom"), ski],{day:"Jeudi", planTag:"Soulevé + WOD"}),
-      mkS(w,"s4",4,"Séance 4 · Bench + haltéro (bonus)","Vendredi · ~1h10 · bench en semaine des 5, snatch, jerk, dips, cou, épaules, bras · pressé : saute le finisher","var(--force)",[mob("haut"), fBench(w,P0), ...bonus4(w,"P1",0)],{day:"Vendredi", planTag:"Bench + haltéro"}),
+      mkS(w,"s4",4,"Séance 4 · Bench + haltéro (bonus)","Vendredi · ~1h15 · bench en semaine des 5, snatch, jerk, dips, cou, épaules, bras · pressé : saute le finisher","var(--force)",[mob("haut"), fBench(w,P0), ...bonus4(w,"P1",0)],{day:"Vendredi", planTag:"Bench + haltéro"}),
     ];
     return {sessions, conds:condsFor(w,p), title:"Semaine 5 · on reprend chaque mouvement où il en est",
       focus:"Mardi fait : squat 132,5 × 3, 150 × 3, 170 × 8 (e1RM ~215, au-dessus de ton TM), puis 3 tours de jambes tendues 110 × 8, tractions, développé haltères 22,5 × 12, SkiErg 250 m. Mercredi push press (semaine des 5) + circuit, jeudi soulevé (semaine des 5) + WOD ATHX + footing, vendredi bench (semaine des 5) + haltéro. Match dimanche contre Saint-Malo : soulevé jeudi, 3 jours avant, c'est bon."};
@@ -1944,7 +1944,8 @@ function f531(lift, w, p){
 const MOB_BAS = "2 tours, sans te presser :<br>Hanches 90/90 · 1'<br>Étirement du psoas (couch stretch) · 45''/côté<br>Cheville genou au mur · 10/côté<br>Copenhague (adducteurs) · 20''/côté<br>Pont fessier une jambe · 10/côté<br>Puis 2-3 séries à vide du mouvement du jour · ton genou : ta routine perso";
 const MOB_HAUT = "2 tours, sans te presser :<br>Rotation thoracique (open book) · 10/côté<br>Dislocations au bâton ou à l'élastique · 15<br>Rotations externes à l'élastique · 15/côté<br>Face pull à l'élastique · 15<br>Y-T-W allongé · 8 de chaque<br>Cou, 4 directions · 10<br>Puis 2-3 séries à vide du mouvement du jour";
 function mob(kind){ return {type:"warm", c:"prev", label:`Mobilité & prévention · ${kind==="bas"?"bas":"haut"} du corps`, chip:"15 min", bul:kind==="bas"?MOB_BAS:MOB_HAUT, ph:"Optionnel : zones raides, douleurs…", optional:true}; }
-function nRounds(c,k){ return (c==="P2"&&k===2)||c==="PT" ? 2 : c==="P2" ? 4 : 3; }
+// Parties hypertrophie : 4 tours à chaque fois (demande de Florent, 2 déc.), 2 seulement les semaines de décharge et d'affûtage.
+function nRounds(c,k){ return (c==="P2"&&k===2)||c==="PT" ? 2 : 4; }
 function circ1(c,k){ const n=nRounds(c,k);
   return {type:"list", label:"Circuit full body · rugby ce soir", c:"hyp", note:`${n} tours · enchaîne les 4, récup 1'30 en fin de tour · hypertrophie : 10-12 reps à une charge que tu tiens propre avec 2 reps en réserve · le squat a chargé les quadriceps, ici chaîne postérieure, haut du corps et un peu de SkiErg, sans te vider avant le rugby`,
     ex:mkEx([["Soulevé de terre jambes tendues",`${n}×10-12 · ~90-100 kg, 2 en réserve`],["Développé couché haltères",`${n}×10-12 · 2 × 22,5 à 25 kg, 2 en réserve`],["Tractions lestées",`${n}×8-10 · poids du corps, lest dès que tu passes 10`],["SkiErg",`${n} × 250 m · RPE 7`]])}; }
@@ -1958,7 +1959,7 @@ function hyp4(c,k){ const n=Math.min(3, nRounds(c,k));
     {type:"list", label:"Finisher · biceps & triceps", c:"hyp", note:"superset · récup 45'' · pump, jusqu'à 1 rep de l'échec", ex:mkEx([["Curl haltères",`${n}×12-15`],["Extension triceps poulie",`${n}×12-15`]])},
   ]; }
 function bonus4(w, c, k){
-  const easy=(c==="P2"&&k===2)||c==="PT", n=easy?2:3;
+  const easy=(c==="P2"&&k===2)||c==="PT", n=easy?2:4;
   const SN=profNum("p_sn")||90, CJ=profNum("p_cj")||130, q=(ref,x)=>kg(r25(ref*x/100));
   const x = easy ? 70 : ({P1:75, P2:80, P3:85}[c]||75), jx = easy ? 70 : ({P1:75, P2:80, P3:85}[c]||75), jl=kg(r25(jerkRef()*jx/100));
   const heavy = c==="P3" && !easy;
@@ -1994,7 +1995,7 @@ const TREVE_ENG = [["10' vélo en zone 2","5 × (500 m SkiErg à l'allure de cou
 function sessParisF(w, p){
   const c=p.code, k=p.k, test=c==="P1"&&k===2, light=(c==="P2"&&k===2)||c==="PT", big=c==="P2"&&!light;
   // Durées estimées : mobilité 15' + 5/3/1 ~15' + partie travail (circuit de 3 tours ~18', 4 tours ~24').
-  const dur1 = light ? "~45 min" : big ? "~1h05" : "~55 min", dur3 = light ? "~50 min" : "~1h05", dur4 = light ? "~55 min" : "~1h10";
+  const dur1 = light ? "~45 min" : "~1h05", dur3 = light ? "~50 min" : "~1h05", dur4 = light ? "~55 min" : "~1h15";
   const s3w = {P1:["emom","amrap","full"], P2:["split","heavy","flow"], P3:["parts","race",null,"half"], PT:["half"]}[c][c==="PT"?0:k];
   const ski = light ? null : {type:"text", c:"cardio", label:"SkiErg · allure de l'épreuve Endurance", chip:c==="P1"?"6'":c==="P2"?"8'":"10'",
     html:bullets(`${c==="P1"?6:c==="P2"?8:10}' en continu à l'allure visée de Paris, juste après le WOD (comme à Paris, le SkiErg arrive fatigué)<br>Damper 5-6, régulier : note ta moyenne au 500 m`), ph:"Distance, moyenne /500 m…"};
