@@ -1734,10 +1734,31 @@ const CUSTOM = {
       mkS(w,"s1",1,"Séance 1 · Squat + circuit full body","Mardi · ~55 min · squat en semaine des 3 · rugby le soir","var(--force)",[mob("bas"), f531("squat",w,P1k), circ1("P1",1)],{day:"Mardi", planTag:"Squat + circuit"}),
       mkS(w,"s2",2,"Séance 2 · Push press + circuit","Mercredi · ~1h05 · push press en semaine des 5 · jambes, tirage, rameur · rugby le soir","var(--force)",[mob("haut"), f531("pushpress",w,P0), circ2("P1",0)],{day:"Mercredi", planTag:"Push press + circuit"}),
       mkS(w,"s3",3,"Séance 3 · Soulevé + WOD ATHX","Jeudi · ~1h05 · soulevé en semaine des 5 · sans rugby · footing 30' dans la journée","var(--wod)",[mob("bas"), f531("deadlift",w,P0), pMetcon("emom"), ski],{day:"Jeudi", planTag:"Soulevé + WOD"}),
-      mkS(w,"s4",4,"Séance 4 · Bench + haltéro (bonus)","Vendredi · ~1h15 · bench en semaine des 5, snatch, jerk, dips, cou, épaules, bras · pressé : saute le finisher","var(--force)",[mob("haut"), fBench(w,P0), ...bonus4(w,"P1",0)],{day:"Vendredi", planTag:"Bench + haltéro"}),
+      mkS(w,"s4",4,"Séance 4 · Bench + haltéro (bonus)","Samedi · veille de match · ~1h · haut du corps, haltéro léger, rien à l'échec","var(--force)",[
+        mob("haut"), fBench(w,P0),
+        {type:"list", label:"Haltéro · technique légère (veille de match)", c:"tech", note:"Rien de lourd la veille d'un match : vitesse et placement, aucun raté. Récup 1'30.", ex:mkEx([["Arraché (power snatch)","5×2 · 60 kg, technique"],["Jerk depuis le rack","3×2 · 97,5 kg"]])},
+        {type:"list", label:"Tractions & dips", c:"hyp", note:"superset · récup 1'30 · 2 reps en réserve, match demain", ex:mkEx([["Tractions lestées","3×8-10 · poids du corps"],["Dips lestés","3×10-12 · poids du corps ou +10 kg"]])},
+        {type:"list", label:"Finisher · biceps & triceps", c:"hyp", note:"superset · récup 45''", ex:mkEx([["Curl haltères","3×12-15"],["Extension triceps poulie","3×12-15"]])},
+      ],{day:"Samedi", planTag:"Bench + haltéro"}),
     ];
     return {sessions, conds:condsFor(w,p), title:"Semaine 5 · on reprend chaque mouvement où il en est",
-      focus:"Mardi fait : squat 132,5 × 3, 150 × 3, 170 × 8 (e1RM ~215, au-dessus de ton TM), puis 3 tours de jambes tendues 110 × 8, tractions, développé haltères 22,5 × 12, SkiErg 250 m. Mercredi push press (semaine des 5) + circuit, jeudi soulevé (semaine des 5) + WOD ATHX + footing, vendredi bench (semaine des 5) + haltéro. Match dimanche contre Saint-Malo : soulevé jeudi, 3 jours avant, c'est bon."};
+      focus:"Mardi fait : squat 132,5 × 3, 150 × 3, 170 × 8 (e1RM ~215, au-dessus de ton TM), puis 3 tours de jambes tendues 110 × 8, tractions, développé haltères 22,5 × 12, SkiErg 250 m. Mercredi : push press 107,5 × 5, fentes 60 kg, hip thrust 80 × 10, rowing 80 × 8, rameur (3 tours). Jeudi : soulevé 192,5 × 7, WOD adapté (SkiErg, snatch haltère, bench haltères, farmer) sur 3 tours. Samedi, veille de match contre Saint-Malo : bench + haltéro léger, tractions, dips, bras."};
+  },
+  // Semaine 6 (7-13 déc.) : squat en semaine 5/3/1 (fin du cycle 1, e1RM ~215 → jokers jusqu'à 110 % du TM),
+  // push press / soulevé / bench en semaine des 3. Repères : ta part du Metcon-X (jeudi) et test 3 km au footing.
+  6: (w, p)=>{
+    const Pk=k=>Object.assign({}, p, {k});
+    const ski={type:"text", c:"cardio", label:"SkiErg · allure de l'épreuve Endurance", chip:"6'", html:bullets("6' en continu à l'allure visée de Paris, juste après le Metcon-X<br>Damper 5-6, régulier : note ta moyenne au 500 m"), ph:"Distance, moyenne /500 m…"};
+    const sq=main531("squat", w, Pk(2), false, {reserve:"2 en réserve (rugby)", joker:[100,105,110],
+      after:"Ton e1RM est à ~215 (170 × 8 la semaine dernière) : les jokers jusqu'à 207,5 sont dans tes cordes. Seulement si le 1+ part vite, RPE 9 max, aucun raté."});
+    const sessions=[
+      mkS(w,"s1",1,"Séance 1 · Squat + circuit full body","Mardi · ~1h05 · squat en semaine 5/3/1 (jokers) · rugby le soir","var(--force)",[mob("bas"), sq, circ1("P1",1)],{day:"Mardi", planTag:"Squat + circuit"}),
+      mkS(w,"s2",2,"Séance 2 · Push press + circuit","Mercredi · ~1h05 · push press en semaine des 3 · rugby le soir","var(--force)",[mob("haut"), f531("pushpress",w,Pk(1)), circ2("P1",1)],{day:"Mercredi", planTag:"Push press + circuit"}),
+      mkS(w,"s3",3,"Séance 3 · Soulevé + Metcon-X repère","Jeudi · ~1h05 · soulevé en semaine des 3 · ta part du Metcon-X chronométrée · test 3 km au footing","var(--wod)",[mob("bas"), f531("deadlift",w,Pk(1)), pMetcon("full"), ski],{day:"Jeudi", planTag:"Soulevé + Metcon-X"}),
+      mkS(w,"s4",4,"Séance 4 · Bench + haltéro (bonus)","Vendredi · ~1h15 · bench en semaine des 3, clean & jerk, jerk, dips, cou, épaules, bras · pressé : saute le finisher","var(--force)",[mob("haut"), fBench(w,Pk(1)), ...bonus4(w,"P1",1)],{day:"Vendredi", planTag:"Bench + haltéro"}),
+    ];
+    return {sessions, conds:condsFor(w,p), title:"Semaine 6 · fin du cycle squat + repères Metcon-X et 3 km",
+      focus:"Squat en semaine 5/3/1 avec jokers (fin de son cycle 1), push press, soulevé et bench en semaine des 3. Jeudi : ta part du Metcon-X chronométrée après le soulevé (si le rameur est pris, SkiErg à la place, note-le) et test 3 km au footing. Note les deux dans Suivi › Repères. Match dimanche contre Issoire : soulevé jeudi au plus tard."};
   },
 };
 
@@ -2231,6 +2252,16 @@ const COACH_LOG = {
   "w5-s1-b2-e1": {sets:[[22.5,12],[22.5,12],[22.5,12]], name:"Développé couché haltères", note:"Haltères de 22,5 kg."},
   "w5-s1-b2-e2": {sets:[[10,4]], name:"Tractions lestées", note:"1er tour : 4 reps à +10 kg, puis 2 tours au poids du corps."},
   "w5-s1-b2-e3": {note:"3 × 250 m."},
+  // Semaine 5 · mercredi 2 déc. · push press semaine des 5 + circuit 3 tours
+  "w5-s2-b1":    {sets:[[82.5,5],[95,5],[107.5,5]], note:"5 reps sur le set +, 2 en réserve."},
+  "w5-s2-b2-e0": {name:"Fentes à la barre", note:"Barre de 60 kg, 3 tours."},
+  "w5-s2-b2-e1": {sets:[[80,10],[80,10],[80,10]], name:"Hip thrust"},
+  "w5-s2-b2-e2": {sets:[[80,8],[80,8],[80,8]], name:"Rowing barre"},
+  "w5-s2-b2-e3": {note:"Fait, 3 tours."},
+  // Semaine 5 · jeudi 3 déc. · soulevé semaine des 5 + WOD adapté
+  "w5-s3-b1":    {sets:[[147.5,5],[170,5],[192.5,7]], note:"192,5 × 7 sur le set +."},
+  "w5-s3-b2":    {note:"WOD adapté (matériel pas dispo), 3 tours : SkiErg à la place du rameur, DB snatch alternés 22,5 kg, DB bench 2 × 22,5 kg, farmer carry 2 × 26 kg."},
+  "w5-s3-b3":    {note:"SkiErg fait dans le WOD."},
 };
 (function applyCoachLog(){
   if(IS_R) return;
