@@ -2064,7 +2064,7 @@ function footC(w, p){
 // Squat au format ATHX : 2 reps (2RM). Record 205 × 1 (déc. 2026), e1RM ~212.
 function sq2(label, rows, extra){
   return {type:"main", c:"force", lift:"squat", vid:vidLink("Back Squat"), label:`Squat · ${label}`,
-    meta:["Format ATHX : 2 reps · ton record : 205 × 1, e1RM ~212", "<b>Montée en charge</b> : barre ×10 · 80×5 · 110×3 · 130×2 · 150×1"],
+    meta:["Format ATHX : 2 reps · tes records : 205 × 1, 200 × 2 (e1RM ~213)", "<b>Montée en charge</b> : barre ×10 · 80×5 · 110×3 · 130×2 · 150×1"],
     rows, after:note("Règle ATHX à chaque double : tu peux souffler debout entre les 2 reps, barre sur le dos, puis attends le « OK » avant de reposer. Récup 3-4' entre les doubles lourds, RPE 9 max, aucun raté."+(extra?" "+extra:"")),
     ph:"Charges × reps, vitesse, ressenti…"};
 }
@@ -2375,6 +2375,12 @@ const COACH_LOG = {
   "w5-s3-b3":    {note:"SkiErg fait dans le WOD."},
   // Semaine 6 · squat semaine 5/3/1 : joker à 205 réussi. Repos ensuite jusqu'au 18 déc.
   "w6-s1-b1":    {sets:[[205,1]], note:"Joker à 205 kg réussi."},
+  // Semaine 7 · dimanche 20 déc. · squat en doubles (format ATHX), seulement le squat
+  "w7-s1-b1":    {sets:[[165,2],[177.5,2],[187.5,2],[195,2],[200,2],[140,5],[120,5]], note:"Joker 2 × 200 réussi, puis 5 × 140 et 5 × 120."},
+  "w7-s1-b2-e0": {note:"Pas fait : juste le squat aujourd'hui."},
+  "w7-s1-b3-e0": {note:"Pas fait : juste le squat aujourd'hui."},
+  "w7-s1-b3-e1": {note:"Pas fait : juste le squat aujourd'hui."},
+  "w7-s1-b4":    {note:"Pas fait : juste le squat aujourd'hui."},
 };
 (function applyCoachLog(){
   if(IS_R) return;
