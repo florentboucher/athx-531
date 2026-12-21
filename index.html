@@ -1779,19 +1779,32 @@ const CUSTOM = {
       {type:"list", label:"Bi-set · développé haltères + tractions lestées", c:"hyp", note:"enchaîne les 2, récup 1'30 en fin de tour · 2 reps en réserve", ex:mkEx([["Développé couché haltères","4×10-12 · 2 × 24 à 26 kg"],["Tractions lestées","4×6-8 · +5 à 10 kg"]])},
       {type:"list", label:"Finisher · épaules & bras", c:"hyp", note:"circuit · récup 45'' · pump, jusqu'à 1 rep de l'échec", ex:mkEx([["Élévations latérales + frontales","4×12 chacune"],["Curl haltères","4×12-15"],["Extension triceps poulie","4×12-15"]])},
     ],{day:"Mardi", planTag:"Soulevé + muscu"});
-    const thu=mkS(w,"s3j",3,"Séance 3 · Bench + Metcon-X repère","Jeudi 24 au soir · ~1h05 · bench 5/3/1 semaine des 5 · ta part du Metcon-X chronométrée","var(--wod)",[
+    const wed=mkS(w,"s3m",3,"Séance 3 · Bench + Metcon-X repère","Mercredi 23 au soir · ~1h05 · bench 5/3/1 semaine des 5 · ta part du Metcon-X chronométrée","var(--wod)",[
       ...mD(w,0,157.5).slice(0,3), pMetcon("full"), trvSki(6,"le Metcon-X"),
-    ],{day:"Jeudi", planTag:"Bench + Metcon-X"});
-    const sessions=[ trvPPLong(w,p,"s1",1,"Lundi","Lundi 21"), tue, thu,
-      mkS(w,"s4",4,"Séance 4 · Squat + haut du corps","Samedi 26 · ~1h15 · squat : doubles en volume · SkiErg","var(--force)",mA(w,"vol"),{day:"Samedi", planTag:"Squat + muscu"}),
-    ];
+    ],{day:"Mercredi", planTag:"Bench + Metcon-X"});
+    const thu=mkS(w,"s4j",4,"Séance 4 · Squat + haut du corps","Jeudi 24 midi · ~1h15 · squat : doubles en volume · SkiErg","var(--force)",mA(w,"vol"),{day:"Jeudi", planTag:"Squat + muscu"});
+    const sat=mkS(w,"s5",5,"Séance 5 · Jerk + bas du corps + cardio","Samedi 26 · ~1h10 · jerk en technique, fentes, hip thrust, rowing · rameur + SkiErg","var(--force)",[
+      Object.assign(mob("haut"), {chip:"10 min"}),
+      {type:"main", c:"tech", lift:"jerk", vid:JERK_VID, bul:JERK_CUES, label:"Jerk depuis le rack · technique", meta:["Objectif Paris : un S2OH à 140, propre", "<b>Montée</b> : barre : jerk balance 2×3 · 60×3 · 80×2 · 100×1"], rows:[{txt:"5 × 2 @ 115 kg", sub:"Technique : dip court, réception stable, bras verrouillés d'un coup · récup 1'30"}], ph:"Charges, ressenti technique…"},
+      {type:"list", label:"Bi-set · fentes + hip thrust", c:"hyp", note:"enchaîne les 2, récup 1'30 en fin de tour · 2 reps en réserve", ex:mkEx([["Fentes à la barre","4×10/côté · ~50-55 kg"],["Hip thrust","4×10-12 · ~90-100 kg"]])},
+      {type:"list", label:"Bi-set · rowing + élévations latérales", c:"hyp", note:"enchaîne les 2, récup 1'30 en fin de tour", ex:mkEx([["Rowing barre","4×10 · ~80 kg"],["Élévations latérales haltères","4×12-15"]])},
+      {type:"text", c:"cardio", label:"Cardio · rameur + SkiErg", chip:"~20 min", html:bullets(eqTxt("3 tours : 500 m rameur puis 500 m SkiErg, enchaînés, à l'allure de course · récup 2' entre les tours")+"<br>Même temps sur les 3 tours : note tes temps au 500 m"), ph:"Temps de chaque 500 m…"},
+    ],{day:"Samedi", planTag:"Muscu + cardio"});
+    const sun=mkS(w,"s6",6,"Séance 6 · Haut du corps + cou + Endurance","Dimanche 27 · ~1h15 · dips, cou, développé incliné, rowing, bras · course sur tapis + SkiErg","var(--force)",[
+      Object.assign(mob("haut"), {chip:"10 min"}),
+      {type:"list", label:"Dips & cou · pilier", c:"hyp", note:"circuit · enchaîne les 3, récup 1'30", ex:mkEx([["Dips lestés","4×8-10 · 2 en réserve"],["Shrug","4×12 · lourd, 1'' en haut"],["Renforcement cervical","4×15 · 4 directions"]])},
+      {type:"list", label:"Bi-set · développé incliné haltères + rowing poitrine appuyée", c:"hyp", note:"enchaîne les 2, récup 1'30 en fin de tour · 2 reps en réserve", ex:mkEx([["Développé incliné haltères","4×10-12"],["Rowing poitrine appuyée (seal row)","4×10-12"]])},
+      {type:"list", label:"Finisher · bras", c:"hyp", note:"superset · récup 45'' · pump", ex:mkEx([["Curl haltères","3×12-15"],["Extension triceps poulie","3×12-15"]])},
+      pEndu(["Enchaîné : 2 km sur tapis à 10,9 km/h → 6' SkiErg à l'allure de Paris","C'est l'épreuve Endurance en version courte : allure régulière, transition rapide"], "~20 min", "Endurance ATHX · course + SkiErg"),
+    ],{day:"Dimanche", planTag:"Muscu + cardio"});
+    const sessions=[ trvPPLong(w,p,"s1",1,"Lundi","Lundi 21"), tue, wed, thu, sat, sun ];
     const conds=[
       footT(w,"footmar","Footing 40'","Mardi 22 au soir","35-40' en aisance (tu peux parler), puis 4 lignes droites de 80 m · les jambes ont travaillé le matin : reste facile","Mardi"),
-      rugbyCardio(w,"rc1m","sprint","Mercredi","Mercredi 23"),
-      rugbyCardio(w,"rc2","bronco","Dimanche","Dimanche 27"),
+      footT(w,"footven","Footing de Noël","Vendredi 25 · salle fermée","35-40' facile, en aisance respiratoire, puis un bon repas","Vendredi"),
+      footT(w,"footwe","Footing du week-end","Samedi ou dimanche · optionnel","30' facile, à un autre moment que la salle, si tu en as envie","Samedi",true),
     ];
-    return {sessions, conds, title:"Trêve · maintien de la force, muscle et cardio rugby",
-      focus:"Objectifs de force atteints (squat 200 × 2, soulevé 260) : on maintient et on met l'énergie sur les 3 zones de Paris et sur le muscle. Lundi push press (fatigué : 107,5 × 3). Mardi : soulevé + muscu full body, footing le soir. Mercredi : sprints répétés. Jeudi soir : bench puis ta part du Metcon-X chronométrée (ton repère). Salle fermée le 25. Samedi squat, dimanche Bronco."};
+    return {sessions, conds, title:"Trêve · maintien de la force, muscle et cardio",
+      focus:"Objectifs de force atteints (squat 200 × 2, soulevé 260) : on maintient et on met l'énergie sur les 3 zones de Paris et sur le muscle. Lundi push press (fatigué : 107,5 × 3). Mardi soulevé + muscu full body, footing le soir. Mercredi soir bench + ta part du Metcon-X chronométrée (ton repère). Jeudi midi squat. Vendredi 25, salle fermée : footing. Samedi et dimanche : muscu + cardio, footing en option. Le cardio rugby, tu le gères de ton côté."};
   },
   9: (w, p)=>{
     const sessions=[
@@ -1801,12 +1814,10 @@ const CUSTOM = {
       mkS(w,"s4",4,"Séance 4 · Squat + haut du corps","Samedi 2 janv. · ~1h15 · squat : doubles lourds (jusqu'à 187,5) · SkiErg","var(--force)",mA(w,"heavy"),{day:"Samedi", planTag:"Squat + muscu"}),
     ];
     const conds=[
-      rugbyCardio(w,"rc1","sprint","Mercredi","Mercredi 30"),
       footT(w,"foot","Test 3 km","Jeudi 31, à un autre moment que la salle","10' facile, puis 3 km chrono à RPE 8-9 (vise 16'30 ou mieux), 5' au pas · note le temps dans Suivi › Repères","Jeudi"),
-      rugbyCardio(w,"rc2","bronco","Dimanche","Dimanche 3 janv."),
     ];
     return {sessions, conds, title:"Trêve · semaine lourde au jerk et au squat",
-      focus:"Lundi push press lourd et jerk jusqu'à 140 (ton objectif de Paris), mardi soulevé en volume + Metcon-X lourd, mercredi cardio rugby, jeudi bench + test 3 km, salle fermée le 1er, samedi squat en doubles lourds, dimanche cardio rugby (Bronco : note ton temps). Le rugby reprend lundi 4."};
+      focus:"Lundi push press lourd et jerk jusqu'à 140 (ton objectif de Paris), mardi soulevé en volume + Metcon-X lourd, jeudi bench + test 3 km, salle fermée le 1er, samedi squat en doubles lourds. Le cardio rugby, tu le gères de ton côté. Le rugby reprend lundi 4."};
   },
   // Semaine 10 (4-10 janv.) : reprise du rugby, match dimanche à Auxerre. Lundi : le bench de la semaine 5/3/1 (fin du cycle),
   // puis squat, push press / jerk et soulevé en léger, 1 course facile.
