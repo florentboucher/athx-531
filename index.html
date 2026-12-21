@@ -1774,7 +1774,7 @@ const CUSTOM = {
   8: (w, p)=>{
     const sessions=[
       trvPPLong(w,p,"s1",1,"Lundi","Lundi 21"),
-      mkS(w,"s2",2,"Séance 2 · Soulevé + Metcon-X repère","Mardi 22 · ~1h15 · soulevé au format ATHX (210 pour reprendre) · ta part du Metcon-X chronométrée","var(--wod)",mC(w,"heavy","full","3 @ 210 → 1' → 3 @ 210 kg"),{day:"Mardi", planTag:"Soulevé + Metcon-X"}),
+      mkS(w,"s2",2,"Séance 2 · Soulevé + Metcon-X repère","Mardi 22 · ~1h15 · soulevé au format ATHX (210 pour reprendre) · ta part du Metcon-X chronométrée · fatigué : 200 et Metcon-X à RPE 7","var(--wod)",(b=>{ b[1].rows[0].sub+=" · fatigué au réveil (check du matin orange, push press difficile lundi) : 3 @ 200 → 1' → 3 @ 200 à la place, et ta part du Metcon-X à RPE 7, sans chrono à fond"; return b; })(mC(w,"heavy","full","3 @ 210 → 1' → 3 @ 210 kg")),{day:"Mardi", planTag:"Soulevé + Metcon-X"}),
       mkS(w,"s3",3,"Séance 3 · Bench + bras, épaules, cou","Mercredi 23 · ~1h15 · bench 5/3/1, semaine des 5 · volume au bench","var(--force)",mD(w,0,157.5),{day:"Mercredi", planTag:"Bench + muscu"}),
       mkS(w,"s4",4,"Séance 4 · Squat + haut du corps","Samedi 26 · ~1h15 · squat : doubles en volume · SkiErg","var(--force)",mA(w,"vol"),{day:"Samedi", planTag:"Squat + muscu"}),
     ];
