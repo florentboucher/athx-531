@@ -2133,7 +2133,7 @@ function mB(w, mode){
   const n = mode==="light" ? 2 : 4;
   const pp={type:"main", c:"force", lift:"pushpress", vid:vidLink("Push Press"), label:`Push press · ${mode==="heavy"?"lourd":mode==="vol"?"volume":"léger"}`,
     meta:["Maintien : à Paris, le S2OH se fait au jerk", "<b>Montée</b> : barre ×10 · 60×5 · 80×3 · 95×2"],
-    rows: mode==="heavy" ? [{txt:"3 × 3 @ 115 kg", sub:"Récup 2'30 · 2 reps en réserve"}] : mode==="vol" ? [{txt:"5 × 5 @ 100 kg", sub:"Récup 2' · du volume pour le muscle"}] : [{txt:"3 × 3 @ 95 kg", sub:"Vitesse"}], ph:"Charges × reps, ressenti…"};
+    rows: mode==="heavy" ? [{txt:"3 × 3 @ 110 kg", sub:"Récup 2'30 · 2 reps en réserve · 105 si tu arrives fatigué"}] : mode==="vol" ? [{txt:"5 × 5 @ 100 kg", sub:"Récup 2' · du volume pour le muscle"}] : [{txt:"3 × 3 @ 95 kg", sub:"Vitesse"}], ph:"Charges × reps, ressenti…"};
   const jk={type:"main", c:"tech", lift:"jerk", vid:JERK_VID, bul:JERK_CUES, label:`Jerk depuis le rack · ${mode==="heavy"?"singles lourds (format ATHX)":"technique"}`,
     meta:["Objectif Paris : un S2OH à 140, propre"],
     rows: mode==="heavy" ? [{txt:"1 @ 120 → 1 @ 130 → 1 @ 135 → 1 @ 140 kg", sub:"Récup 2' · le 140 seulement si le 135 est propre · aucun raté"}] : mode==="vol" ? [{txt:"5 × 2 @ 115 kg", sub:"Technique : dip court, réception stable, bras verrouillés d'un coup"}] : [{txt:"3 × 1 @ 115 kg", sub:"Rapide et précis"}], ph:"Charges, ressenti technique…"};
@@ -2452,6 +2452,14 @@ const COACH_LOG = {
   "w7-s1-b3-e0": {note:"Pas fait : juste le squat aujourd'hui."},
   "w7-s1-b3-e1": {note:"Pas fait : juste le squat aujourd'hui."},
   "w7-s1-b4":    {note:"Pas fait : juste le squat aujourd'hui."},
+  // Semaine 8 · lundi 21 déc. · push press (fatigué) puis leg extension et leg curl légers
+  "w8-s1-b1":    {sets:[[82.5,5],[95,5],[107.5,3]], note:"Fatigué : 3 reps seulement sur le dernier set (5 visées)."},
+  "w8-s1-b2-e0": {note:"Pas fait (fatigué)."},
+  "w8-s1-b3-e0": {note:"Remplacé par leg extension 3 × 15, léger, pour activer."},
+  "w8-s1-b4-e0": {note:"Remplacé par leg curl 3 × 15, léger, pour activer."},
+  "w8-s1-b5-e0": {note:"Pas fait (fatigué)."},
+  "w8-s1-b5-e1": {note:"Pas fait (fatigué)."},
+  "w8-s1-b6":    {note:"Pas fait (fatigué)."},
 };
 (function applyCoachLog(){
   if(IS_R) return;
