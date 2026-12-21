@@ -1603,7 +1603,7 @@ function condsFor(w, p){
   }
   const isP=/^P/.test(p.code);
   if(p.code==="PC") return out.concat(parisConds(w,p));
-  if(!IS_R && isP){ const f=footC(w,p); if(f) out.push(f); }
+  if(!IS_R && isP){ const f = F_RUN[w] ? footT(w,"foot", w===10||w===14 ? "Course facile" : "Course 40' · allure de Paris", "1 fois dans la semaine, à un autre moment que la salle", F_RUN[w]) : footC(w,p); if(f) out.push(f); }
   if(season && we && we.type==="match"){
     out.push(mkC(w,"presam","J-1","Repos pré-match","Veille de match","var(--warm)",
       `<div class="pmeta">Match le lendemain (${we.date} vs ${we.opp}${we.home?" · à domicile":" · à l'extérieur"}) → repos complet, aucune charge (surtout pas le bas du corps).${!we.home?' <span class="pnote">Déplacement à prévoir : pense au trajet et aux repas.</span>':""}</div>`,
@@ -1769,50 +1769,49 @@ const CUSTOM = {
     return {sessions, conds:[], title:"Trêve · on repart frais",
       focus:"Semaine 6 : squat jusqu'à 205 en joker, puis repos jusqu'au 19 : tu repars frais. Dimanche : squat lourd en doubles (format ATHX), muscu en séries séparées, SkiErg, marche inclinée. Jusqu'au 4 janvier, pas de rugby : 6 séances par semaine et de la course. Push press, soulevé et bench repartent ensemble sur un cycle 5/3/1 (des 5, des 3, puis 5/3/1), sets + à 1 rep en réserve ; le squat reste en doubles."};
   },
+  // Depuis le 21 déc. : objectifs de force atteints (squat 200 × 2, soulevé 260) → maintien + muscle + perf sur les 3 zones.
+  // 4 séances en salle + 1 course par semaine, + 2 cardio style rugby par semaine pendant la trêve.
   8: (w, p)=>{
     const sessions=[
       trvPPLong(w,p,"s1",1,"Lundi","Lundi 21"),
-      trvDL(w,p,"s2",2,"Mardi","Mardi 22",0,"full","Soulevé + Metcon-X repère","ta part du Metcon-X chronométrée",8),
-      trvBench(w,p,"s3",3,"Mercredi","Mercredi 23",0,8,"P2",0,"Bench + haltéro","clean & jerk, jerk, dips, cou, épaules, bras"),
-      trvTestEndu(w,"s4",4,"Jeudi","Jeudi 24"),
-      trvSquatVol(w,"s5",5,"Samedi","Samedi 26"),
-      trvPP(w,p,"s6",6,"Dimanche","Dimanche 27",1),
+      mkS(w,"s2",2,"Séance 2 · Soulevé + Metcon-X repère","Mardi 22 · ~1h15 · soulevé au format ATHX (210 pour reprendre) · ta part du Metcon-X chronométrée","var(--wod)",mC(w,"heavy","full","3 @ 210 → 1' → 3 @ 210 kg"),{day:"Mardi", planTag:"Soulevé + Metcon-X"}),
+      mkS(w,"s3",3,"Séance 3 · Bench + bras, épaules, cou","Mercredi 23 · ~1h15 · bench 5/3/1, semaine des 5 · volume au bench","var(--force)",mD(w,0,157.5),{day:"Mercredi", planTag:"Bench + muscu"}),
+      mkS(w,"s4",4,"Séance 4 · Squat + haut du corps","Samedi 26 · ~1h15 · squat : doubles en volume · SkiErg","var(--force)",mA(w,"vol"),{day:"Samedi", planTag:"Squat + muscu"}),
     ];
     const conds=[
-      footT(w,"foot","Course 45' · allure de Paris","Lundi, à un autre moment de la journée que la salle","10' facile → 4 × 1 km à 5'15/km (un peu plus vite que ton allure de Paris), 2' en trottinant entre → 5' facile<br>Si tu enchaînes juste après la salle : 3 × 1 km au lieu de 4","Lundi"),
-      footT(w,"foot2","Footing 30' · allure de Paris","Mercredi, dans la journée","30' : 10' facile → 3 × 5' à 5'30/km (allure de Paris), 2' en trottinant entre → facile jusqu'à 30'","Mercredi"),
-      footT(w,"noel","Footing de Noël","Vendredi 25 · salle fermée · optionnel","35-40' facile, en aisance respiratoire : du cardio sans fatigue, et un bon repas après","Vendredi",true),
+      footT(w,"foot","Course 45' · allure de Paris","Mercredi 23, à un autre moment que la salle","10' facile → 4 × 1 km à 5'15/km (un peu plus vite que ton allure de Paris), 2' en trottinant entre → 5' facile","Mercredi"),
+      rugbyCardio(w,"rc1","sprint","Jeudi","Jeudi 24"),
+      rugbyCardio(w,"rc2","bronco","Dimanche","Dimanche 27"),
     ];
-    return {sessions, conds, title:"Trêve · 6 séances + course",
-      focus:"Tout est décalé d'un jour. Lundi push press long + course de 45', mardi soulevé + ta part du Metcon-X chronométrée (ton repère), mercredi bench + haltéro + footing, jeudi test Endurance (note ton 3 km et ta distance SkiErg dans Suivi › Repères). Salle fermée le 25 : footing facile si tu veux. Samedi squat en doubles, dimanche push press. Si la fatigue s'accumule (check du matin orange), saute un footing ou le Metcon-X lourd, garde la force."};
+    return {sessions, conds, title:"Trêve · maintien de la force, muscle et cardio rugby",
+      focus:"Objectifs de force atteints (squat 200 × 2, soulevé 260) : on maintient et on met l'énergie sur les 3 zones de Paris et sur le muscle. 4 séances en salle : lundi push press + jerk, mardi soulevé + ta part du Metcon-X chronométrée (ton repère), mercredi bench + course, samedi squat. Jeudi 24 et dimanche 27 : cardio style rugby, dehors. Salle fermée le 25 : repos."};
   },
   9: (w, p)=>{
     const sessions=[
-      trvDL(w,p,"s1",1,"Lundi","Lundi 28",1,"heavy","Soulevé + Metcon-X lourd","force-endurance",8),
-      trvBench(w,p,"s2",2,"Mardi","Mardi 29",1,9,"P2",0,"Bench + haltéro","snatch, jerk, dips, cou, épaules, bras"),
-      trvEndu(w,"s3",3,"Mercredi","Mercredi 30"),
-      trvSquat2RM(w,"s4",4,"Jeudi","Jeudi 31"),
-      trvPP(w,p,"s5",5,"Samedi","Samedi 2 janv.",2),
-      trvDL(w,p,"s6",6,"Dimanche","Dimanche 3 janv.",2,"race","Soulevé + Metcon-X allure de course","ta part du Metcon-X à l'allure de course",10),
+      mkS(w,"s1",1,"Séance 1 · Push press + jerk + bas du corps","Lundi 28 · ~1h20 · push press lourd, jerk jusqu'à 140 · rameur","var(--force)",mB(w,"heavy"),{day:"Lundi", planTag:"Push press + jerk"}),
+      mkS(w,"s2",2,"Séance 2 · Soulevé + Metcon-X lourd","Mardi 29 · ~1h15 · soulevé en volume · Metcon-X lourd · SkiErg","var(--wod)",mC(w,"vol","heavy"),{day:"Mardi", planTag:"Soulevé + Metcon-X"}),
+      mkS(w,"s3",3,"Séance 3 · Bench + bras, épaules, cou","Jeudi 31 · ~1h15 · bench 5/3/1, semaine des 3 · volume au bench","var(--force)",mD(w,1,157.5),{day:"Jeudi", planTag:"Bench + muscu"}),
+      mkS(w,"s4",4,"Séance 4 · Squat + haut du corps","Samedi 2 janv. · ~1h15 · squat : doubles lourds (jusqu'à 187,5) · SkiErg","var(--force)",mA(w,"heavy"),{day:"Samedi", planTag:"Squat + muscu"}),
     ];
     const conds=[
-      footT(w,"an","Footing du 1er janvier","Vendredi 1er · salle fermée · optionnel","30-40' facile pour bien commencer l'année","Vendredi",true),
-      footT(w,"foot","Footing 30' · 3 km à l'allure de Paris","Samedi 2 janv., dans la journée","30' : 10' facile → 3 km à 5'30/km, régulier → facile jusqu'à 30'","Samedi"),
+      rugbyCardio(w,"rc1","sprint","Mercredi","Mercredi 30"),
+      footT(w,"foot","Test 3 km","Jeudi 31, à un autre moment que la salle","10' facile, puis 3 km chrono à RPE 8-9 (vise 16'30 ou mieux), 5' au pas · note le temps dans Suivi › Repères","Jeudi"),
+      rugbyCardio(w,"rc2","bronco","Dimanche","Dimanche 3 janv."),
     ];
-    return {sessions, conds, title:"Trêve · semaine 5/3/1 et allure de course",
-      focus:"Lundi soulevé + Metcon-X lourd, mardi bench + snatch, mercredi Endurance enchaînée (3 km à 10,9 km/h puis SkiErg), jeudi squat : 2RM en fenêtre de 5' (190 → 200 → 205, record à la clé). Salle fermée le 1er. Samedi push press (semaine 5/3/1) + footing, dimanche soulevé avec ta part du Metcon-X à l'allure de course. Le bench de la semaine 5/3/1 passe au lundi 4 janvier."};
+    return {sessions, conds, title:"Trêve · semaine lourde au jerk et au squat",
+      focus:"Lundi push press lourd et jerk jusqu'à 140 (ton objectif de Paris), mardi soulevé en volume + Metcon-X lourd, mercredi cardio rugby, jeudi bench + test 3 km, salle fermée le 1er, samedi squat en doubles lourds, dimanche cardio rugby (Bronco : note ton temps). Le rugby reprend lundi 4."};
   },
-  // Semaine 10 (4-10 janv.) : reprise du rugby, match dimanche 10 à Auxerre. Lundi : le dernier bench de la trêve (semaine 5/3/1),
-  // puis décharge sur squat, push press et soulevé (40/50/60 %), circuits à 2 tours.
+  // Semaine 10 (4-10 janv.) : reprise du rugby, match dimanche à Auxerre. Lundi : le bench de la semaine 5/3/1 (fin du cycle),
+  // puis squat, push press / jerk et soulevé en léger, 1 course facile.
   10: (w, p)=>{
     const sessions=[
-      trvBench(w,p,"s1",1,"Lundi","Lundi 4 janv.",2,10,"P3",0,"Bench + haltéro lourd","bench semaine 5/3/1, clean & jerk jusqu'à 90-95 %"),
-      mkS(w,"s2",2,"Séance 2 · Squat décharge + circuit","~45 min · 40/50/60 % · rugby le soir","var(--force)",[mob("bas"), f531("squat",w,p,3), circ1("PT",0)],{planTag:"Squat · décharge"}),
-      mkS(w,"s3",3,"Séance 3 · Push press décharge + circuit","~45 min · 40/50/60 %","var(--force)",[mob("haut"), f531("pushpress",w,p,3), circ2("PT",0)],{planTag:"Push press · décharge"}),
-      mkS(w,"s4",4,"Séance 4 · Soulevé décharge + flow","~45 min · 40/50/60 % · au plus tard jeudi (match dimanche)","var(--wod)",[mob("bas"), f531("deadlift",w,p,3), pMetcon("flow")],{planTag:"Soulevé · décharge"}),
+      mkS(w,"s1",1,"Séance 1 · Bench + bras, épaules, cou","Lundi 4 janv. · ~1h15 · bench 5/3/1, semaine 5/3/1 (jokers) · fin du cycle","var(--force)",mD(w,2,157.5),{day:"Lundi", planTag:"Bench + muscu"}),
+      mkS(w,"s2",2,"Séance 2 · Squat + haut du corps","~55 min · léger · rugby le soir","var(--force)",mA(w,"light"),{planTag:"Squat · léger"}),
+      mkS(w,"s3",3,"Séance 3 · Push press + jerk + bas du corps","~55 min · léger","var(--force)",mB(w,"light"),{planTag:"Push press · léger"}),
+      mkS(w,"s4",4,"Séance 4 · Soulevé + flow Metcon-X","~50 min · léger · au plus tard jeudi (match dimanche)","var(--wod)",mC(w,"light","flow"),{planTag:"Soulevé · léger"}),
     ];
-    return {sessions, conds:condsFor(w,p), title:"Reprise du rugby · décharge",
-      focus:"Lundi : le dernier bench de la trêve (semaine 5/3/1, jokers) et du clean & jerk lourd. Ensuite décharge (40/50/60 %, circuits à 2 tours) : le rugby reprend, match dimanche à Auxerre. Le dernier cycle avant Paris démarre la semaine prochaine."};
+    return {sessions, conds:condsFor(w,p), title:"Reprise du rugby · semaine légère",
+      focus:"Lundi : le dernier bench du cycle (semaine 5/3/1, jokers). Ensuite squat, push press / jerk et soulevé en léger, circuits à 2 tours, une course facile : le rugby reprend, match dimanche à Auxerre. On repart sur le maintien lourd / volume la semaine prochaine."};
   },
 };
 
@@ -2113,6 +2112,78 @@ function trvEndu(w, id, num, day, date){
 function trvSquat2RM(w, id, num, day, date){
   return mkS(w,id,num,`Séance ${num} · Squat 2RM + circuit`,`${date} · ~1h10 · squat : 2RM en fenêtre de 5', format ATHX`,"var(--force)",[mob("bas"), sq2("2RM en fenêtre de 5', format ATHX", [{txt:"Fenêtre 5' chrono : 2 @ 190 → 2 @ 200 → 2 @ 205 kg", sub:"3 tentatives comme à Paris · le 205 seulement si le 200 part vite · 205 × 2 = un record"},{txt:"2 × 5 @ 150 kg", sub:"Volume après la fenêtre · récup 2'"}], "Échauffe-toi jusqu'à 170 × 1 avant de lancer le chrono."), circ1("P2",0)],{day, planTag:"Squat + circuit"});
 }
+// ---------- Florent · maintien de la force + performance sur les 3 zones + muscle (depuis le 21 déc.) ----------
+// Niveau atteint : squat 200 × 2, soulevé 260 (max), push press 120 / jerk 130-135. Objectifs de Paris fixés par Florent :
+// S2OH 140 (jerk), squat 2 × 180, soulevé 2 × 3 × 220. On maintient (doubles / triples au format ATHX, une semaine lourde,
+// une semaine volume), du volume pour le muscle (10-12 reps, 4 tours), le bench continue de progresser en 5/3/1.
+// 4 séances en salle + 1 course par semaine ; pendant la trêve, 2 séances de cardio style rugby en plus.
+const F_GOAL = {s2oh:140, squat:180, dl:220};
+function fMode(w){ const c=phaseOf(w).code; return c==="PT" ? "light" : (w%2 ? "heavy" : "vol"); }
+function mA(w, mode){
+  const n = mode==="light" ? 2 : 4;
+  const rows = mode==="heavy" ? [{txt:"2 @ 160 → 2 @ 170 → 2 @ 180 → 2 @ 187,5 kg", sub:"Doubles en montée, récup 3' · 180 = ton objectif de Paris, le 187,5 à RPE 8 pour garder de la marge"},{txt:"3 × 5 @ 150 kg", sub:"Volume · récup 2'"}]
+    : mode==="vol" ? [{txt:"5 × 2 @ 175 kg", sub:"Récup 2' · même vitesse sur les 5 doubles"},{txt:"3 × 6 @ 145 kg", sub:"Volume · récup 2'"}]
+    : [{txt:"3 × 2 @ 160 kg", sub:"Rapide, rien de dur"},{txt:"2 × 5 @ 130 kg", sub:"Volume léger"}];
+  return [mob("bas"), sq2(mode==="heavy"?"doubles lourds (maintien)":mode==="vol"?"doubles en volume (maintien)":"maintien léger", rows),
+    {type:"list", label:"Soulevé de terre jambes tendues", c:"hyp", note:"séries classiques · récup 2' · 2 reps en réserve", ex:mkEx([["Soulevé de terre jambes tendues",`${n}×10 · ~100 kg`]])},
+    {type:"list", label:"Bi-set · développé incliné haltères + tractions lestées", c:"hyp", note:"enchaîne les 2, récup 1'30 en fin de tour · 2 reps en réserve", ex:mkEx([["Développé incliné haltères",`${n}×10-12`],["Tractions lestées",`${n}×6-8 · +5 à 10 kg`]])},
+    {type:"text", c:"cardio", label:"SkiErg · allure de l'épreuve Endurance", chip:mode==="light"?"6'":"~12 min", html:bullets(mode==="light"?"6' en continu à l'allure de Paris":w%2?"5 × 500 m à l'allure de Paris · récup 1'30":"10' en continu à l'allure de Paris")+note("Damper 5-6 : note ta moyenne au 500 m."), ph:"Distance, moyenne /500 m…"}];
+}
+function mB(w, mode){
+  const n = mode==="light" ? 2 : 4;
+  const pp={type:"main", c:"force", lift:"pushpress", vid:vidLink("Push Press"), label:`Push press · ${mode==="heavy"?"lourd":mode==="vol"?"volume":"léger"}`,
+    meta:["Maintien : à Paris, le S2OH se fait au jerk", "<b>Montée</b> : barre ×10 · 60×5 · 80×3 · 95×2"],
+    rows: mode==="heavy" ? [{txt:"3 × 3 @ 115 kg", sub:"Récup 2'30 · 2 reps en réserve"}] : mode==="vol" ? [{txt:"5 × 5 @ 100 kg", sub:"Récup 2' · du volume pour le muscle"}] : [{txt:"3 × 3 @ 95 kg", sub:"Vitesse"}], ph:"Charges × reps, ressenti…"};
+  const jk={type:"main", c:"tech", lift:"jerk", vid:JERK_VID, bul:JERK_CUES, label:`Jerk depuis le rack · ${mode==="heavy"?"singles lourds (format ATHX)":"technique"}`,
+    meta:["Objectif Paris : un S2OH à 140, propre"],
+    rows: mode==="heavy" ? [{txt:"1 @ 120 → 1 @ 130 → 1 @ 135 → 1 @ 140 kg", sub:"Récup 2' · le 140 seulement si le 135 est propre · aucun raté"}] : mode==="vol" ? [{txt:"5 × 2 @ 115 kg", sub:"Technique : dip court, réception stable, bras verrouillés d'un coup"}] : [{txt:"3 × 1 @ 115 kg", sub:"Rapide et précis"}], ph:"Charges, ressenti technique…"};
+  return [mob("haut"), pp, jk,
+    {type:"list", label:"Bi-set · fentes + hip thrust", c:"hyp", note:"enchaîne les 2, récup 1'30 en fin de tour · 2 reps en réserve", ex:mkEx([["Fentes à la barre",`${n}×10/côté · ~50-55 kg`],["Hip thrust",`${n}×10-12 · ~90-100 kg`]])},
+    {type:"list", label:"Bi-set · rowing + élévations latérales", c:"hyp", note:"enchaîne les 2, récup 1'30 en fin de tour", ex:mkEx([["Rowing barre",`${n}×10 · ~80 kg`],["Élévations latérales haltères",`${n}×12-15`]])},
+    {type:"text", c:"cardio", label:"Rameur · allure du Metcon-X", chip:"~10 min", html:bullets(eqTxt(mode==="light"?"3 × 500 m à l'allure du Metcon-X · récup 1'30":"4 × 500 m à l'allure du Metcon-X (RPE 7-8) · récup 1'30")+note("Damper 4-5 : même temps sur chaque 500 m.")), ph:"Temps de chaque 500 m…"}];
+}
+function mC(w, mode, metcon, dlTxt){
+  const dl={type:"main", c:"force", lift:"deadlift", vid:vidLink("Deadlift"), label:`Soulevé de terre · ${mode==="heavy"?"format ATHX (2 × 3)":mode==="vol"?"volume":"léger"}`,
+    meta:["Objectif Paris : 2 × 3 @ 220 (max 260)", "<b>Montée</b> : 100×5 · 140×3 · 170×2 · 190×1"],
+    rows: mode==="heavy" ? [{txt:dlTxt||"3 @ 220 → 1' → 3 @ 220 kg", sub:"Comme à Paris : 2' de montée chrono, puis 2 fenêtres d'1' · un raté compte 0"}] : mode==="vol" ? [{txt:"4 × 5 @ 185 kg", sub:"Récup 2'30 · 2-3 reps en réserve"}] : [{txt:"3 × 3 @ 170 kg", sub:"Rapide, rien de dur"}],
+    after:note("Sans straps (interdits à l'ATHX) : prise mixte ou crochet. Sumo interdit. Rugby : au moins 48 h avant un match."), ph:"Charges × reps, ressenti…"};
+  return [mob("bas"), dl, pMetcon(metcon), trvSki(mode==="light"?6:8, "le Metcon-X")];
+}
+function mD(w, wave, tm){
+  const p=Object.assign({}, phaseOf(w), {k:wave}), n = wave===3 ? 2 : 4;
+  const b=main531("bench", w, p, false, {tm, name:"Bench Press", reserve:"1 à 2 en réserve", joker: wave===2 ? [100,105] : null, after:"Pieds ancrés, omoplates serrées, barre qui touche le bas des pecs. Pareur pour les jokers."});
+  const out=[mob("haut"), b];
+  if(wave!==3) out.push({type:"list", label:"Bench · volume", c:"hyp", note:"récup 2' · pour faire progresser le bench", ex:mkEx([["Développé couché (bench press)",`3×8 · ${kg(r25(tm*0.7))} kg (70 % du TM)`]])});
+  out.push({type:"list", label:"Dips & cou · pilier", c:"hyp", note:"circuit · enchaîne les 3, récup 1'30", ex:mkEx([["Dips lestés",`${n}×8-10 · 2 en réserve`],["Shrug",`${n}×12 · lourd, 1'' en haut`],["Renforcement cervical",`${n}×15 · 4 directions`]])},
+    {type:"list", label:"Finisher · épaules & bras", c:"hyp", note:"circuit · récup 45'' · pump, jusqu'à 1 rep de l'échec · pressé : saute-le", ex:mkEx([["Élévations latérales + frontales",`${n}×12 chacune`],["Curl haltères",`${n}×12-15`],["Extension triceps poulie",`${n}×12-15`]])});
+  return out;
+}
+const RUGBY_C = {
+  sprint:{t:"Cardio rugby · sprints répétés", l:["Échauffement 10' : footing, gammes (talons-fesses, montées de genoux), 3 accélérations","3 séries de 6 × 30 m à fond, départ arrêté · récup 20'' en marchant · 3' entre les séries","Puis 2 × 5' de 15''/15'' (15'' vite, 15'' en trottinant) · 2' entre les 2","Fin : 3 × 10 up & downs (ventre au sol, debout, sprint de 5 m)"], alt:"Pas de terrain ? Au vélo (assault) : 3 × 6 sprints de 8'' récup 20'', puis 2 × 5' de 15''/15''"},
+  bronco:{t:"Cardio rugby · Bronco + efforts de match", l:["Échauffement 10' + 3 accélérations","<b>Bronco</b> : navettes 20 m, 40 m, 60 m aller-retour, 5 fois sans pause (1200 m) · chrono · note ton temps dans Suivi › Repères","Récup 5', puis 3 séries de 5 × (up & down + sprint de 10 m + plaquage simulé au sol, relevé rapide) · 1' entre les séries","Fin : 2 × 3' de 30''/30'' (30'' vite, 30'' en trottinant)"], alt:"Pas de terrain ? Bronco sur rameur : 1200 m chrono, puis les up & downs en salle"},
+};
+function rugbyCardio(w, id, kind, day, date){
+  const R=RUGBY_C[kind];
+  return mkC(w, id, "RUG", R.t, `${date} · ~40 min · dehors (terrain, parc)`, "var(--rugby)", bullets(R.l.join("<br>"))+note(R.alt), "Temps, ressenti, Bronco…", {planLabel:R.t, planTag:"Cardio rugby", day});
+}
+const F_RUN = {
+  10:"30' facile, puis 4 lignes droites de 80 m",
+  11:"40' : 10' facile → 3 km à 5'30/km, régulier → facile jusqu'à 40'",
+  13:"40' : 10' facile → 2 × 1,5 km à 5'20/km, 2' en trottinant entre → facile",
+  14:"20' facile, puis 4 lignes droites",
+};
+function sessMaintF(w, p){
+  const mode=fMode(w), c=p.code;
+  const bw = {11:0, 13:1, 14:3}[w]; const bwave = bw==null ? 0 : bw;
+  const metcon = {11:"parts", 13:"race", 14:"half"}[w] || "race";
+  const dur = mode==="light" ? "~55 min" : "~1h15";
+  return [
+    mkS(w,"s1",1,"Séance 1 · Squat + haut du corps",`${dur} · squat ${mode==="heavy"?"doubles lourds":mode==="vol"?"doubles en volume":"léger"} · SkiErg`,"var(--force)",mA(w,mode),{planTag:"Squat + muscu"}),
+    mkS(w,"s2",2,"Séance 2 · Push press + jerk + bas du corps",`${dur} · push press, jerk ${mode==="heavy"?"jusqu'à 140":"technique"} · rameur`,"var(--force)",mB(w,mode),{planTag:"Push press + jerk"}),
+    mkS(w,"s3",3,"Séance 3 · Soulevé + Metcon-X",`${dur} · soulevé ${mode==="heavy"?"2 × 3 au format ATHX":mode==="vol"?"volume":"léger"} · ta part du Metcon-X · au plus tard jeudi si match`,"var(--wod)",mC(w,mode,metcon),{planTag:"Soulevé + Metcon-X"}),
+    mkS(w,"s4",4,"Séance 4 · Bench + bras, épaules, cou",`${dur} · bench 5/3/1, ${WAVE_NAME[bwave]} · volume au bench`,"var(--force)",mD(w,bwave,160),{planTag:"Bench + muscu"}),
+  ];
+}
 function footT(w, id, title, tag, txt, day, bonus){
   return mkC(w, id, "RUN", title, tag, "var(--cardio)", bullets(txt+"<br>Dehors, sur route ou chemin"), "Durée, distance, allure, ressenti…",
     {planLabel:title, planTag:bonus?"Course · optionnel":"Course", day, bonus:!!bonus});
@@ -2147,7 +2218,7 @@ function sessParis(w, p){
   const c=p.code, k=p.k;
   if(c==="P3" && k===2) return sessParisSim(w, p);
   if(c==="PC") return sessParisComp(w, p);
-  if(!IS_R) return sessParisF(w, p);
+  if(!IS_R) return (c==="P3"||c==="PT") ? sessMaintF(w, p) : sessParisF(w, p);
   const light=(c==="P2"&&k===2)||c==="PT", dur=c==="PT"?"~1h":"~1h30", test=c==="P1"&&k===2;
   const mA = c==="P1" ? ["emom","amrap","full"][k] : c==="P2" ? ["split","heavy","flow"][k] : c==="P3" ? ["parts","race",null,"half"][k] : "half";
   const out=[
@@ -2184,9 +2255,10 @@ function sessParisSim(w, p){
     mkS(w,"s3",3,"Séance 3 · Simulation ATHX Paris (samedi)", "Les 3 épreuves dans l'ordre à ~90 % · ~2h30 · avec Romane si possible", "var(--wod)", [
       {type:"text", c:"warm", label:"Échauffement du jour J", chip:"~30 min", html:bullets("Chronomètre-le : c'est celui que tu feras à Paris<br>Montées S2OH et squat juste avant le départ"), ph:"Timing réel…"},
       {type:"main", c:"force", label:"Force · 20' chronométrées à ~90 %", meta:["Comme à Paris : 0-5' S2OH, 5-10' squat, 10-20' soulevé (Romane : 2' de montée, triple, 1', triple ; puis Florent pareil)"],
-       rows:[{txt:`S2OH : 1 @ ${ps(85)} → 1 @ ${ps(92.5)} kg`, sub:"2 tentatives, aucun raté"},
+       rows: IS_R ? [{txt:`S2OH : 1 @ ${ps(85)} → 1 @ ${ps(92.5)} kg`, sub:"2 tentatives, aucun raté"},
              {txt:`Squat : 2 @ ${pp("squat",w,90)} → 2 @ ${pp("squat",w,95)} kg`, sub:"90 puis 95 % du TM"},
-             {txt:`Soulevé : 3 @ ${pp("deadlift",w,90)} → 1' → 3 @ ${pp("deadlift",w,90)} kg`, sub:"90 % du TM sur les 2 triples"}], ph:"Charges, timing, recharge des disques…"},
+             {txt:`Soulevé : 3 @ ${pp("deadlift",w,90)} → 1' → 3 @ ${pp("deadlift",w,90)} kg`, sub:"90 % du TM sur les 2 triples"}]
+           : [{txt:"S2OH : 1 @ 125 → 1 @ 135 kg", sub:"au jerk, 2 tentatives, aucun raté"},{txt:"Squat : 2 @ 165 → 2 @ 175 kg", sub:"sous ton objectif de 180 : c'est une répétition"},{txt:"Soulevé : 3 @ 210 → 1' → 3 @ 210 kg", sub:"sous ton objectif de 220"}], ph:"Charges, timing, recharge des disques…"},
       pEndu(["3 km de course à l'allure prévue, puis SkiErg jusqu'à 24'","~90 % : allure de course, sans le tout-pour-tout des 2 dernières minutes"], "24'", "Endurance · 24'"),
       pMetcon("race"),
       {type:"text", c:"prev", label:"Bilan", html:bullets(`Ensemble : testez le partage des relais du Metcon-X (carte « ATHX Paris », semaine ${IS_R?12:15}) et ajustez-le<br>Seul·e : fais ta part avec 20'' de pause entre les séries<br>Note ce qui a coincé : matériel, transitions, nutrition, échauffement<br>Petit-déj ~3 h avant, boisson glucidique entre les zones : exactement comme le 13 février`), ph:"Ce que je change pour Paris…"},
@@ -2204,15 +2276,14 @@ function sessParisComp(w, p){
     ], {day:"Mercredi"}),
   ];
 }
-function parisGoals(){ const w=IS_R?12:15; return {s2oh:r25(s2Ref()*1.05), squat:r25(pTM("squat",w)*1.03), dl:r25(pTM("deadlift",w)*0.975)}; }
+function parisGoals(){ if(!IS_R) return Object.assign({}, F_GOAL); const w=12; return {s2oh:r25(s2Ref()*1.05), squat:r25(pTM("squat",w)*1.03), dl:r25(pTM("deadlift",w)*0.975)}; }
 function parisPlanHtml(){
   const w=IS_R?12:15, G=parisGoals();
   return `<div class="pmeta"><b>Samedi 13 février · ATHX Paris Pairs · duo mixte niveau ATHX, ${IS_R?"avec Florent":"avec Romane"}.</b> Strength (20') → Endurance (24') → Metcon-X (cap 25').</div>`
-    + `<div class="pmeta"><b>Strength · score = somme des 3</b></div>` + bullets(`0-5' · S2OH 1RM, départ du rack, style libre : ${ps(92.5)} → ${ps(100)} → ${ps(105)} kg (la 3e seulement si la 2e est propre)`
-      + `<br>5-10' · Squat 2RM : ${pp("squat",w,95)} → ${pp("squat",w,100)} → ${pp("squat",w,103)} kg · les 2 reps peuvent être séparées tant que la barre reste sur le dos ; attends le « OK » du juge avant de reposer`
+    + `<div class="pmeta"><b>Strength · score = somme des 3</b></div>` + bullets((IS_R ? `0-5' · S2OH 1RM, départ du rack, style libre : ${ps(92.5)} → ${ps(100)} → ${ps(105)} kg (la 3e seulement si la 2e est propre)` : `0-5' · S2OH 1RM au jerk, départ du rack : 125 → 135 → <b>140</b> kg (le 140 seulement si le 135 est propre)`)
+      + (IS_R ? `<br>5-10' · Squat 2RM : ${pp("squat",w,95)} → ${pp("squat",w,100)} → ${pp("squat",w,103)} kg` : `<br>5-10' · Squat 2RM : 2 @ 165 → 2 @ <b>180</b> kg (tu as 200 × 2 : on garde de la marge pour l'Endurance et le Metcon-X)`) + ` · les 2 reps peuvent être séparées tant que la barre reste sur le dos ; attends le « OK » du juge avant de reposer`
       + `<br>10-20' · Soulevé 3RM, 2 fenêtres d'1' chacun · Romane passe en premier, Florent en second (plus de récup après le squat) · 2' de montée juste avant : échauffe-toi avant la zone jusqu'à ~70 % et garde 1-2 singles`
-      + (IS_R ? "" : `<br><b>Charges provisoires</b> : on les cale en janvier sur tes 5/3/1 (semaine 13)`)
-      + `<br>Soulevé : 3 @ ${pp("deadlift",w,95)} kg dans la 1re fenêtre (sûr : un raté compte 0), puis 3 @ ${pp("deadlift",w,95)} à ${pp("deadlift",w,100)} kg selon la 1re · touch-and-go ou singles permis, sans straps ni sumo`
+      + (IS_R ? `<br>Soulevé : 3 @ ${pp("deadlift",w,95)} kg dans la 1re fenêtre (sûr : un raté compte 0), puis 3 @ ${pp("deadlift",w,95)} à ${pp("deadlift",w,100)} kg selon la 1re` : `<br>Soulevé : 3 @ <b>220</b> kg, 1', 3 @ <b>220</b> kg (85 % de ton max de 260 : sûr, un raté compte 0)`) + ` · touch-and-go ou singles permis, sans straps ni sumo`
       + `<br>Barre de 15 ou 20 kg au choix, colliers à l'extérieur des disques. Autorisés : magnésie (à apporter), ceinture, chaussures d'haltéro, wrist wraps, manchons`)
     + `<div class="pmeta"><b>Endurance · score = vos 2 distances SkiErg additionnées</b></div>` + bullets(`Départ ensemble depuis vos SkiErg · 10 tours de 300 m chacun : compte tes tours (bouton tour de la montre), un tour manquant = 500 m de pénalité`
       + `<br>${IS_R?"Allure = ton temps de test ÷ 10 par tour":"Allure 5'30/km : 1'39 par tour (3 km en 16'30)"} : pas plus vite au départ · le 1er revenu skie sans attendre l'autre`
@@ -2568,15 +2639,15 @@ function weekBrief(w, P){
       : ["Trêve, sans rugby : nouveau cycle 5/3/1 (TM +5 kg, +2,5 kg au push press et au bench), 1 rep en réserve sur les sets +, circuits à 4 tours. Séance 5 en bonus.","Semaine des 3, circuits à 4 tours, Metcon-X lourd, 3 km à l'allure de Paris au footing : la semaine la plus dure de la prépa. Séance 5 en bonus si tu as l'énergie.","Décharge pendant les fêtes : 40/50/60 %, circuits à 2 tours, WOD technique. Le rugby reprend la semaine prochaine."][k] || ["Trêve, sans rugby : 4 séances (et une 5e en bonus). Plus de volume sur les postes du Metcon-X, ton point faible, et force à 3 reps.","Doubles au squat, format compétition au soulevé, Metcon-X lourd : la semaine la plus dure de la prépa. Séance 5 en bonus si tu as l'énergie.","Semaine allégée pendant les fêtes : 4 séances courtes, rien de dur. Le rugby reprend la semaine prochaine."][k];
   } else if(p.code==="P3"){
     head=`${p.name} · bloc 3/3`; title=`Semaine ${k+1}/4 · ${["allure de course","formats compétition","simulation complète","dernière grosse semaine"][k]}`;
-    focus=!IS_R && k!==2 ? ["Nouveau cycle 5/3/1, semaine des 5. WOD de la séance 3 : ta part du Metcon-X en 3 morceaux, puis 10' de SkiErg à l'allure de Paris.",
-      "Dernier cycle avant Paris, semaine des 5. WOD de la séance 3 : ta part du Metcon-X à l'allure de course.", "",
-      "Semaine 5/3/1 : tes derniers gros sets avant Paris. On fixe tes tentatives de Paris avec ces résultats."][k] : ["Tout se fait à l'allure du jour J : Endurance enchaînée, Metcon-X en 3 parties, triples au soulevé dans le format ATHX.",
+    focus=!IS_R && k!==2 ? ["Semaine légère : reprise du rugby.",
+      "Maintien de la force, semaine lourde : doubles jusqu'à 187,5 au squat, jerk jusqu'à 140, 2 × 3 @ 220 au soulevé (format ATHX). Ta part du Metcon-X en 3 morceaux, une course à l'allure de Paris.", "",
+      "Dernière semaine lourde avant Paris : doubles au squat, jerk jusqu'à 140, 2 × 3 @ 220 au soulevé, ta part du Metcon-X à l'allure de course."][k] : ["Tout se fait à l'allure du jour J : Endurance enchaînée, Metcon-X en 3 parties, triples au soulevé dans le format ATHX.",
       "Fenêtres chronométrées au S2OH et au squat comme à Paris, épreuve Endurance à ~85 %, Metcon-X complet à l'allure de course.",
       `Samedi : simulation des 3 épreuves dans l'ordre, à ~90 %, ${duo} si possible. Lundi-mardi rappel de force, mercredi moteur court, jeudi-vendredi repos.`,
       "Dernière semaine chargée, volumes réduits : on garde l'intensité, on accumule moins de fatigue."][k];
   } else if(p.code==="PT"){
     head=`${p.name}`; title="Volume réduit, intensité gardée";
-    focus=!IS_R ? "Décharge 5/3/1 (40/50/60 %), circuits à 2 tours, demi-part du Metcon-X à l'allure de course. Dors beaucoup, mange normalement : la forme monte cette semaine." : "3 séances d'environ 1h, les charges restent hautes mais il y a moins de séries. Dors beaucoup, mange normalement : la forme monte cette semaine.";
+    focus=!IS_R ? "Affûtage : charges légères, 2 tours sur la muscu, demi-part du Metcon-X à l'allure de course, une course facile. Dors beaucoup, mange normalement : la forme monte cette semaine." : "3 séances d'environ 1h, les charges restent hautes mais il y a moins de séries. Dors beaucoup, mange normalement : la forme monte cette semaine.";
   } else if(p.code==="PC"){
     head=`${p.name} · samedi 13 février`; title="Semaine de compétition";
     focus=`Lundi rappel court, mercredi activation, repos jeudi et vendredi, ATHX Paris samedi ${duo}. Ton plan de tentatives est dans la carte « ATHX Paris ».`+(IS_R?"":" Tu ne joues pas le match du dimanche.");
@@ -2791,7 +2862,7 @@ function toggleLegend(){ const b=document.getElementById("legendBox"); b.style.d
 function toggleGoals(){ const b=document.getElementById("goalsBox"); const show=b.style.display==="none"; b.style.display=show?"block":"none"; if(show) renderGoals(); }
 function renderGoals(){
   if(isParisNext()){
-    const rows=PHASE_TABLE.filter(r=>/^P[123TC]$/.test(r[2])).map(r=>[r[0],r[1],{P1:IS_R?"Base : formats, technique, tests en 3e semaine":"Cycle 5/3/1 n°1, tests Endurance et Metcon-X en 3e semaine",P2:IS_R?"Volume : plus de Metcon-X, force à 3 puis 2 reps":"Trêve : cycle 5/3/1 n°2, 4-5 séances, volume Metcon-X, décharge aux fêtes",P3:IS_R?"Spécifique : allure de course, fenêtres chronométrées, simulation complète":"Cycle 5/3/1 n°3, allure de course, simulation complète le 23 janvier",PT:"Affûtage : volume réduit, intensité gardée",PC:"ATHX Paris · samedi 13 février"}[r[2]]]);
+    const rows=PHASE_TABLE.filter(r=>/^P[123TC]$/.test(r[2])).map(r=>[r[0],r[1],{P1:IS_R?"Base : formats, technique, tests en 3e semaine":"Cycle 5/3/1 n°1, tests Endurance et Metcon-X en 3e semaine",P2:IS_R?"Volume : plus de Metcon-X, force à 3 puis 2 reps":"Trêve : maintien de la force, muscle, Metcon-X, course et 2 cardio rugby par semaine",P3:IS_R?"Spécifique : allure de course, fenêtres chronométrées, simulation complète":"Maintien (semaine lourde / volume), muscle, allure de course, simulation complète le 23 janvier",PT:"Affûtage : volume réduit, intensité gardée",PC:"ATHX Paris · samedi 13 février"}[r[2]]]);
     const G=parisGoals(), w=IS_R?12:15;
     document.getElementById("goalsBox").innerHTML=`<div class="goals"><div class="ghead">Jusqu'à l'ATHX Paris — sam. 13 février 2027 (duo ${IS_R?"avec Florent":"avec Romane"})</div>
       <p>${IS_R?"3 séances de 1h30 par semaine : squat + Endurance, S2OH + Metcon-X, soulevé + moteur mixte. Le Metcon-X revient 2 fois par semaine : c'est là qu'il y a le plus à gagner.":"4 séances par semaine, toujours la même structure : 15' de mobilité, un mouvement en 5/3/1, puis squat + circuit full body, push press + circuit, soulevé + WOD ATHX (avec un footing de 30' dans la journée), bench + haltéro en séance bonus."}</p>
@@ -3267,6 +3338,7 @@ const BENCH_T = {
   metcon:{label:"Metcon-X", kind:"time", better:"low", ph:"19:45"},
   row45: {label:"Rameur 45 cal", kind:"time", better:"low", ph:"2:35"},
   amrap12:{label:"WOD repère · AMRAP 12' (séance 4)", kind:"amrap", per:40, better:"high", ph:"4+12"},
+  bronco:{label:"Bronco (1200 m de navettes)", kind:"time", better:"low", ph:"5:45"},
 };
 // AMRAP : « 4+12 » = 4 tours + 12 reps (40 reps par tour), stocké en reps totales.
 function parseAmrap(s, per){ s=String(s||"").trim(); const m=s.match(/^(\d+)\s*\+\s*(\d+)$/); if(m) return (+m[1])*per + (+m[2]); const v=numFr(s); return isFinite(v)?Math.round(v*per):null; }
